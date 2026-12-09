@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>식품교환표 · 당&amp;장내과의원</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+#q{width:100%;font-size:19px;padding:13px 14px;border:1.5px solid var(--nv);border-radius:12px;font-family:inherit;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tab{border:1.5px solid var(--nv);background:#fff;color:var(--nv);border-radius:999px;padding:7px 12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--nv);color:#fff}
+.grp{margin:18px 0 6px}
+.grp h3{margin:0;font-size:20px}
+.grp small{display:block;color:var(--mu);font-size:14px}
+.it{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:17px}
+.it b{color:#1d1d1d;font-weight:700}
+.it span{color:var(--nv);font-weight:700;text-align:right;white-space:nowrap}
+.note{font-size:15px;color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">당&amp;장내과의원 · 환자 교육</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
+<h1>식품교환표</h1>
+<p class="lead">아래 양이 모두 <b>1교환</b>입니다. 같은 군 안에서는 서로 바꿔 드셔도 됩니다. 예) 쌀밥 ⅓공기 = 식빵 1개 = 인절미 3개.</p>
+<input id="q" type="search" placeholder="음식 이름 검색 (예: 떡, 귤, 두부)">
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div class="card" style="margin-top:22px"><ul class="dots note">
+<li>공기 = 밥그릇(소) · 컵 = 200mL · 접시 = 지름 16.5cm</li>
+<li>쌀컵 1컵 = 쌀 150g · 1큰술 = 15mL · 1작은술 = 5mL</li>
+<li>하루에 몇 교환을 먹을지는 진료실·영양 상담에서 정해 드립니다.</li></ul></div>
+<footer>당&amp;장내과의원 · 041-424-7582 · 대한당뇨병학회 식품교환표 제4판 기준 · 이 자료는 진료를 대신하지 않습니다.</footer>
+</div>
+<script src="data.js"></script>
+<script>
+const D=FG.map(g=>({...g,list:g.items.split("\n").map(l=>l.split("|"))}));
+let cur="all";const tabs=document.getElementById("tabs"),list=document.getElementById("list"),q=document.getElementById("q");
+tabs.innerHTML=[["all","전체"],...D.map(g=>[g.id,g.nm.replace("어육류군 · ","")])].map(([id,t])=>`<button class="tab" data-g="${id}">${t}</button>`).join("");
+const norm=s=>s.replace(/[\s()·]/g,"");
+const AL={"떡":"백설기 송편 인절미 절편 증편","빵":"또르띠아 바게트 베이글 크루아상 카스텔라 치아바타","면":"국수 당면 스파게티 마카로니 수제비 우동 쫄면 칼국수 라이스페이퍼","생선":"가자미 동태 병어 조기 갈치 고등어 꽁치 임연수 장어 연어 멸치","고기":"닭고기 돼지고기 소고기 삼겹살 갈비 양고기 족발 곱창 오리","견과":"땅콩 마카다미아 브라질너트 아몬드 잣 캐슈넛 피스타치오 해바라기씨 호두","콩":"두부 낫또 순두부 연두부 콩비지 검정콩 콩고기 두유","버섯":"느타리 새송이 양송이 팽이 표고","김치":"깍두기 오이소박이 총각","과자":"강냉이 건빵 뻥튀기 크래커 시리얼","해물":"새우 오징어 낙지 주꾸미 전복 조갯살 홍합 굴 꽃게 골뱅이","요구르트":"요거트"};
+const hit=(n,k)=>{if(!k)return true;const nn=norm(n);if(nn.includes(k))return true;return Object.entries(AL).some(([a,v])=>a.includes(k)&&v.split(" ").some(w=>nn.includes(w)))};
+function draw(){const k=norm(q.value);tabs.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.g===cur));
+ list.innerHTML=D.filter(g=>cur==="all"||g.id===cur).map(g=>{const L=g.list.filter(([n])=>hit(n,k));if(!L.length)return"";
+  return `<div class="grp"><h3 style="color:${g.col}">${g.nm}</h3><small>1교환 = ${g.unit}${g.eq?" · "+g.eq:""}</small></div>`+L.map(([n,a])=>`<div class="it"><b>${n}</b><span>${a}</span></div>`).join("")}).join("")||`<p class="note">찾는 음식이 없습니다. 다른 이름으로 검색해 보세요.</p>`}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.g;draw()}});q.addEventListener("input",()=>{if(q.value)cur="all";draw()});
+const g0=new URLSearchParams(location.search).get("g");if(g0&&D.find(x=>x.id===g0))cur=g0;draw();
+</script>
+</body>
+</html>
