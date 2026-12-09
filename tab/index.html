@@ -55,7 +55,7 @@ function mealPlan(o){
  if(o.fruit>=2)sc.fruit=o.fruit>=3?8:6;
  if(o.drink>=1)sc.drink=o.drink>=2?9:6;
  if(o.out>=1)sc.out=o.out>=2?8:5;
- if(o.shift||o.night)sc.shift=7;
+ if(o.shift)sc.shift=7;else if(o.night)sc.night=7;
  if(o.skipB)sc.skip=6;
  if(o.snack)sc.snack=5;
  if(o.lowProt)sc.protein=o.ckd?4:6;
@@ -66,6 +66,7 @@ function mealPlan(o){
  if(o.one)sc.one=9;
  if(o.dinner)sc.dinner=o.skipB?7:6;
  if(o.fast)sc.fast=4;
+ if(o.senior)sc.senior=o.wloss||o.sarc?10:7;
  let types=Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(o.pick&&types.includes(o.pick))types=[o.pick,...types.filter(x=>x!==o.pick)];
  return{p:{...p,hypo:o.hypo,ckd:o.ckd,shift:o.shift},types,top:types.slice(0,2)}}
 const IMG=id=>`../edu/img/${id}.webp`;
@@ -83,11 +84,12 @@ const Q=[
  {k:"lv",t:"요즘 운동은 어느 정도 하세요?",s:"걷기 포함",o:[["0","거의 안 함"],["1","가끔 (주 1~2번)"],["2","꾸준히 (주 3번 이상)"]]},
  {k:"ex",multi:1,t:"해당하는 것을 모두 눌러 주세요",s:"운동 · 없으면 ‘해당 없음’",o:[["knee","무릎·발이 불편해요"],["senior","근육이 줄까 걱정 · 잘 넘어져요"],["hypo","인슐린 · 아마릴 같은 약을 써요"],["glp1","마운자로 · 위고비 주사 중"],["indoor","밖에 나가기 어려워요 (날씨·근무)"],["none","해당 없음"]]}];
 const SARC=[["들기","무게 4.5kg(쌀 5kg 한 포대쯤)을 들어 옮기기가 어떠세요?",["전혀 어렵지 않음","조금 어려움","매우 어렵거나 못 함"]],["걷기","방 안을 가로질러 걷기가 어떠세요?",["전혀 어렵지 않음","조금 어려움","매우 어렵거나 지팡이 등 도움 필요 · 못 함"]],["일어서기","의자(침대)에서 일어나기가 어떠세요?",["전혀 어렵지 않음","조금 어려움","매우 어렵거나 도움 없이 못 함"]],["계단","계단 10개 오르기가 어떠세요?",["전혀 어렵지 않음","조금 어려움","매우 어렵거나 못 함"]],["넘어짐","지난 1년 동안 몇 번 넘어지셨어요?",["없음","1~3번","4번 이상"]]].map(([nm,t,o],i)=>({k:"sf"+i,sec:"근력 (65세 이상)",t,s:"",o:o.map((l,j)=>[String(j),l])}));
-const PICKL={rice:"r",fruit:"u",drink:"k",out:"o",shift:"t",skip:"p",snack:"n",protein:"e",alcohol:"a",hidden:"h",veg:"v",one:"q",dinner:"j",fast:"f"};
+const PICKL={rice:"r",fruit:"u",drink:"k",out:"o",shift:"t",skip:"p",snack:"n",protein:"e",alcohol:"a",hidden:"h",veg:"v",one:"q",dinner:"j",fast:"f",night:"y",senior:"g"};
 let step=-1,A={},I={no:"",sex:"",ht:"",wt:"",by:""};let idle;
 const age=()=>{const y=+I.by;return y>1900&&y<=new Date().getFullYear()?new Date().getFullYear()-y:null};
 function buildO(){const life=(A.life||[]).filter(x=>x!=="none"),exf=(A.ex||[]).filter(x=>x!=="none");
  const o={rice:+A.rice,fruit:+A.fruit,drink:+A.drink,out:+A.out,plan:"P1800",hypo:exf.includes("hypo")||+A.h>0,ckd:false};life.forEach(k=>o[k]=true);
+ {const ag=age(),sf=sfScore();if(ag>=65||sf>=4)o.senior=true;if(sf>=4)o.sarc=true;if(A.w==="d")o.wloss=true}
  if(A.meal==="b")o.skipB=true;if(A.meal==="1")o.one=true;if(A.meal==="v")o.irreg=true;if(A.big==="d")o.dinner=true;if(A.big==="n")o.night=true;if(A.pick)o.pick=A.pick;return{o,life,exf}}
 function pickQ(){const{o}=buildO();delete o.pick;const t=mealPlan(o).types.slice(0,4);return t.length>=2?{k:"pick",sec:"마지막",t:"이 중에서 가장 먼저 바꿔 볼 수 있는 것 1개를 골라 주세요",s:"직접 고른 것부터 시작하면 오래 갑니다",o:t.map(k=>[k,MTYPES[k].nm+" — "+MTYPES[k].one,MTYPES[k].ph])}:null}
 const QA=()=>{const a=age(),pq=pickQ();return [INFO,...Q,...(a>=65?SARC:[]),...(pq?[pq]:[])]};
