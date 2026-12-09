@@ -63,7 +63,7 @@ function mealPlan(o){
  if(o.hid)sc.hidden=7;
  if(o.veg)sc.veg=4;
  const types=Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
- return{p:{...p,hypo:o.hypo,ckd:o.ckd},types,top:types.slice(0,2)}}
+ return{p:{...p,hypo:o.hypo,ckd:o.ckd,shift:o.shift},types,top:types.slice(0,2)}}
 const IMG=id=>`../edu/img/${id}.webp`;
 const Q=[
  {k:"rice",t:"한 끼에 밥을 얼마나 드세요?",s:"평소 집에서 먹는 양",o:[["0.67","⅔공기 이하","F002"],["1","1공기","F002"],["1.5","1½공기","F001"],["2","2공기 이상","F001"]]},
