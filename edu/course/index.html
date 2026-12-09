@@ -9,15 +9,24 @@
 .in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .in label{font-size:16px;color:var(--mu)}
 .in input{width:100%;font-size:26px;padding:10px;border-radius:12px;border:2px solid var(--ln);margin-top:4px;box-sizing:border-box}
+.ck2{display:flex;gap:8px;align-items:flex-start;font-size:16px;margin:10px 2px 0}
+.ck2 input{width:22px;height:22px;margin-top:2px;flex:none}
 #tl{width:100%;height:auto;display:block}
 .me{background:var(--nv);color:#fff;border-radius:14px;padding:14px 16px;font-size:18px;line-height:1.55}
 .me b{font-size:22px}
-.st{display:grid;gap:8px}
-.st div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.55}
-.st div.on{border:2px solid #b5452c;background:#fdf6f2}
-.st b{color:var(--nv)}
-.st small{color:var(--mu)}
-.chk a{color:var(--nv)}
+.kr{display:grid;gap:8px}
+.kr>div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.55}
+.kr b{color:var(--nv)}
+.bar{display:grid;grid-template-columns:92px 1fr 46px;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:#d9c7a3}
+.bar.on i{background:#b5452c}.bar.on{font-weight:700;color:#b5452c}
+.ex{display:grid;gap:8px}
+.ex>div{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.5}
+.ex a{color:var(--nv);font-weight:700}
+.ex small{color:var(--mu)}
+.tag{font-size:14px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ok{background:#e6efe6;color:#2e6b3a}.need{background:#fdf0ea;color:#b5452c}.info{background:#eef1f6;color:#1f2f4d}
+.gold{border:2px solid var(--nv);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.55;background:#fff;margin:14px 0}
 .src{font-size:13px;color:var(--mu);line-height:1.6}
 </style>
 </head>
@@ -25,64 +34,86 @@
 <div class="wrap">
 <header class="top"><a class="brand" href="../">당&amp;장내과의원 · 환자 교육</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
 <h1>내 당뇨병은<br>지금 어디쯤일까?</h1>
-<p class="lead">2형 당뇨병은 보통 정해진 길을 따라 천천히 진행합니다. 내가 그 길의 어디쯤 있는지 알면, <b>지금 무엇을 막아야 하는지</b>가 보입니다.</p>
+<p class="lead">중요한 것은 <b>몇 년째인지</b>보다, <b>지금 무엇을 확인하고 어떻게 관리하는지</b>입니다. 나의 당뇨병 여정과 지금 챙길 검사를 함께 보세요.</p>
 
 <div class="card"><div class="in">
 <label>당뇨병 진단받은 해<input id="dy" inputmode="numeric" maxlength="4" placeholder="예: 2018"></label>
 <label>지금 나이<input id="ag" inputmode="numeric" maxlength="3" placeholder="예: 58"></label>
-</div><p style="font-size:14px;color:var(--mu);margin:8px 2px 0">입력한 값은 이 화면에만 쓰이고 어디에도 저장되지 않습니다.</p></div>
+<label>최근 당화혈색소 <small>(선택)</small><input id="a1" inputmode="decimal" maxlength="4" placeholder="예: 7.4"></label><div></div>
+</div>
+<label class="ck2"><input type="checkbox" id="late">처음 진단받을 때 혈당이 많이 높았거나, 건강검진을 몇 년 안 받다가 발견했어요</label>
+<p style="font-size:15px;color:var(--mu);margin:12px 2px 2px">올해 받은 검사에 표시해 주세요</p>
+<label class="ck2"><input type="checkbox" id="c_eye">눈 — 안저 검사</label>
+<label class="ck2"><input type="checkbox" id="c_kid">콩팥 — 소변 알부민 + 피검사</label>
+<label class="ck2"><input type="checkbox" id="c_foot">발 — 발 상태·감각 검사</label>
+<p style="font-size:14px;color:var(--mu);margin:10px 2px 0">입력한 값은 이 화면에만 쓰이고 어디에도 저장되지 않습니다.</p></div>
 
 <div id="out" style="display:none">
 <div class="me" id="me"></div>
-<div class="card" style="padding:8px"><svg id="tl" viewBox="0 0 480 240" role="img" aria-label="당뇨병 진행 길"></svg></div>
-<h2><span class="n">1</span>보통 이런 순서로 옵니다</h2>
-<div class="st" id="st"></div>
-<h2><span class="n">2</span>지금 나에게 필요한 검사</h2>
-<div class="card chk" id="ck"></div>
-<div class="card"><b style="color:var(--nv)">이 길은 바꿀 수 있습니다</b><ul class="dots">
-<li>숫자는 <b>관리를 하지 않았을 때 많이 보이는 평균</b>입니다. 정해진 운명이 아닙니다.</li>
-<li>당화혈색소를 1%만 낮춰도 눈·콩팥·신경 합병증 위험이 <b>약 3분의 1</b> 줄었습니다(영국 UKPDS 연구).</li>
-<li>혈당·혈압·콜레스테롤을 함께 관리하면 합병증이 오는 시점이 <b>오른쪽으로 밀립니다</b>.</li></ul></div>
-<p class="src">근거: 진단 전 숨은 기간 — Harris 등, Diabetes Care 1992 · 진단 때 망막병증 약 18~20% — 영국·스코틀랜드 선별검사 자료(과거 UKPDS 37%) · 콩팥 알부민뇨 연 2%, 10년 약 25%, 15년 약 40% — UKPDS 64·74 · 유병 기간별 망막병증 — 10~12년 25~42%, 20~30년 40~62%(진단 나이가 젊을수록 높음) · 당화혈색소 1% 감소와 미세혈관 합병증 37% 감소 — UKPDS 35. 개인의 위험은 혈당·혈압·흡연·가족력에 따라 크게 다르며 진료실에서 검사 결과로 함께 확인합니다.</p>
+<div class="card" style="padding:8px"><svg id="tl" viewBox="0 0 480 250" role="img" aria-label="나의 당뇨병 여정"></svg>
+<p style="font-size:14px;color:var(--mu);margin:2px 8px 6px">이 그림은 진단 후 지난 기간만 보여 줍니다. 합병증이 언제 생길지를 예측하지 않습니다.</p></div>
+
+<h2><span class="n">1</span>지금 챙길 검사</h2>
+<div class="ex" id="ex"></div>
+
+<h2><span class="n">2</span>국내 조사로 본 숫자</h2>
+<p style="font-size:15px;color:var(--mu);margin:-4px 2px 8px">관리가 잘된 분과 안 된 분이 모두 섞인 <b>전체 평균</b>입니다. 나에게 생길 확률이 아닙니다. 대부분은 <b>증상 없는 초기 변화</b>이며, 실명이나 투석과는 다른 이야기입니다.</p>
+<div class="kr">
+<div><b>당뇨병인 줄 모르고 지내던 사람</b> — 약 <b>10명 중 1명</b>에게 이미 망막병증이 있었습니다. 그래서 처음 진단받으면 바로 눈 검사를 합니다.</div>
+<div><b>진단받은 당뇨병 환자</b> — 약 <b>4명 중 1명</b>에서 망막병증이 확인됐고, <b>당화혈색소가 높을수록</b> 많았습니다.
+<div id="a1bars" style="margin-top:8px"></div></div>
+<div><b>콩팥</b> — 약 <b>4명 중 1명</b>(소변 알부민 이상 또는 콩팥 기능 저하). 소변이 정상이어도 피검사 수치만 먼저 떨어질 수 있어 둘 다 봅니다.</div>
+<div><b>발 신경</b> — 병원에 다니는 환자 약 <b>3명 중 1명</b>. 저림 없이 감각만 무뎌지는 경우가 많아 본인이 모르기 쉽습니다.</div>
+</div>
+
+<h2><span class="n">3</span>좋은 소식</h2>
+<div class="card"><ul class="dots">
+<li>합병증은 <b>시간이 지났다는 이유만으로</b> 정해지지 않습니다. 오래된 당뇨병도 혈당을 관리하면 이득이 있습니다.</li>
+<li>혈당을 오랫동안 더 잘 관리한 사람에서 눈·콩팥·신경 합병증 위험이 낮았습니다. <small>(영국 UKPDS 관찰연구: 평균 당화혈색소가 1%p 낮으면 약 37% 낮은 위험과 연관)</small></li>
+<li>심장·뇌혈관은 <b>진단 첫날부터</b> 혈압·LDL 콜레스테롤·금연을 함께 관리해야 막을 수 있습니다.</li>
+<li>단, 무리하게 낮추다 저혈당이 오면 안 됩니다. 목표 수치는 진료실에서 나에게 맞게 정합니다.</li></ul></div>
+
+<div class="gold">눈·콩팥·신경의 초기 변화는 <b>통증도, 시력 저하도 없습니다.</b> 증상이 없을 때 매년 검사로 찾아내는 것이 합병증을 막는 골든타임입니다.</div>
+<p class="src">근거: 망막병증 — 국민건강영양조사 2017–2018, 40세 이상(미진단 10.7%, 진단 24.5%, 당화혈색소 7% 미만 17.5% · 7% 이상 32.0% · 8% 이상 41.8% · 9% 이상 50.1%; Jang 등, Diabetes Metab J 2022) · 콩팥 — 2023 당뇨병콩팥병 팩트시트(30세 이상 25.4%: 알부민뇨 22.0%, 사구체여과율 저하 6.7%) · 신경 — 대한당뇨병학회 신경병증연구회 40개 병원 4,000명(33.5%; Won 등, Diabet Med 2012) · UKPDS 35(BMJ 2000) · 검사 시기 — 대한당뇨병학회 2025 진료지침.</p>
 </div>
 </div>
 <script>
 const $=id=>document.getElementById(id),Y=new Date().getFullYear();
-const STG=[
- {y:-5,k:"hid",t:"진단 전 — 숨어 있던 기간",d:"2형 당뇨병은 진단받기 <b>평균 4~7년 전</b>부터 이미 시작된 경우가 많습니다. 그래서 진단 때 벌써 합병증이 보이기도 합니다."},
- {y:0,k:"dx",t:"진단 때",d:"검사해 보면 <b>약 5명 중 1명</b>은 이미 눈(망막)에 초기 변화가 있습니다. 그래서 진단하자마자 눈·콩팥·발 검사를 시작합니다."},
- {y:5,k:"y5",t:"5년 무렵",d:"콩팥에서 단백질(알부민)이 새기 시작하는 분이 <b>해마다 약 2%씩</b> 늘어납니다. 발 감각이 둔해지는 신경병증도 이 무렵부터 눈에 띕니다."},
- {y:10,k:"y10",t:"10년 무렵",d:"<b>4명 중 1명</b>꼴로 소변에 알부민이 보이고, 망막병증도 <b>4명 중 1~2명</b>으로 늘어납니다. 대부분 아직 증상이 없습니다."},
- {y:15,k:"y15",t:"15년 무렵",d:"관리가 부족하면 <b>10명 중 4명</b> 가까이에서 알부민뇨가 생기고, 콩팥 기능(사구체여과율)이 떨어지는 분이 늘어납니다."},
- {y:20,k:"y20",t:"20년 이후",d:"망막병증이 <b>절반 안팎</b>까지 늘고, 심장·뇌혈관 질환(협심증·심근경색·뇌졸중)이 가장 큰 위험이 됩니다."}];
 function draw(d,a0,a){
- const W=480,X=y=>30+(y+7)*(420/32),s=[],B=118;
- s.push(`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e8e1d2"/><stop offset=".22" stop-color="#e8e1d2"/><stop offset=".23" stop-color="#d9c7a3"/><stop offset=".55" stop-color="#d49a7a"/><stop offset="1" stop-color="#b5452c"/></linearGradient></defs>`);
- s.push(`<rect x="${X(-7)}" y="${B}" width="${X(25)-X(-7)}" height="18" rx="9" fill="url(#g)"/>`);
- s.push(`<text x="${(X(-7)+X(0))/2}" y="${B+13}" text-anchor="middle" font-size="11" fill="#7a7368">숨은 기간</text>`);
- const ev=[[0,"진단","망막 5명 중 1명"],[5,"5년","알부민뇨 시작"],[10,"10년","알부민뇨 4명 중 1명"],[15,"15년","알부민뇨 10명 중 4명"],[20,"20년+","망막 절반·심혈관"]];
- ev.forEach(([y,l,t],i)=>{const x=X(y),lo=i%2===1,ty=lo?204:162;s.push(`<line x1="${x}" y1="${B+18}" x2="${x}" y2="${ty-16}" stroke="#1f2f4d" stroke-width="1.2"/><text x="${x}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2f4d">${l}</text><text x="${x}" y="${ty+17}" text-anchor="middle" font-size="12.5" fill="#5b5448">${t}</text>`)});
- const yy=Math.max(-7,Math.min(25,d)),mx=X(yy),bx=Math.min(W-150,Math.max(4,mx-73));
- s.push(`<rect x="${bx}" y="14" width="146" height="54" rx="10" fill="#b5452c"/><text x="${bx+73}" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">지금 여기 · ${d}년째</text><text x="${bx+73}" y="58" text-anchor="middle" font-size="13" fill="#fff">진단 ${a0}세 → 지금 ${a}세</text><line x1="${mx}" y1="68" x2="${mx}" y2="${B-8}" stroke="#b5452c" stroke-width="3"/><polygon points="${mx-8},${B-12} ${mx+8},${B-12} ${mx},${B+2}" fill="#b5452c"/>`);
+ const W=480,X=y=>110+Math.min(y,24)*(340/24),s=[],B=112,yy=Math.max(0,Math.min(24,d)),mx=X(yy);
+ s.push(`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e3d6bc"/><stop offset="1" stop-color="#c98a6b"/></linearGradient></defs>`);
+ s.push(`<rect x="20" y="${B}" width="86" height="18" rx="9" fill="#ece6da"/><text x="63" y="${B+13}" text-anchor="middle" font-size="11.5" fill="#7a7368">발견 전</text>`);
+ s.push(`<rect x="${X(0)}" y="${B}" width="${X(24)-X(0)}" height="18" rx="9" fill="url(#g)"/>`);
+ [[0,"진단"],[10,"10년"],[20,"20년+"]].forEach(([y,l])=>s.push(`<line x1="${X(y)}" y1="${B+18}" x2="${X(y)}" y2="${B+26}" stroke="#1f2f4d"/><text x="${X(y)}" y="${B+42}" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2f4d">${l}</text>`));
+ s.push(`<text x="20" y="${B+70}" font-size="12.5" fill="#5b5448">눈·콩팥·신경 — 기간이 길고 혈당이 높을수록 위험↑ (진단 때도 있을 수 있음)</text><rect x="20" y="${B+78}" width="430" height="8" rx="4" fill="url(#g)"/>`);
+ s.push(`<text x="20" y="${B+106}" font-size="12.5" fill="#5b5448">심장·뇌혈관 — 진단 첫날부터 혈압·콜레스테롤·금연 함께</text><rect x="20" y="${B+114}" width="430" height="8" rx="4" fill="#1f2f4d" opacity=".75"/>`);
+ const bx=Math.min(W-150,Math.max(4,mx-73));
+ s.push(`<rect x="${bx}" y="14" width="146" height="54" rx="10" fill="#b5452c"/><text x="${bx+73}" y="37" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">지금 여기 · 약 ${d}년째</text><text x="${bx+73}" y="58" text-anchor="middle" font-size="13" fill="#fff">진단 ${a0}세 → 지금 ${a}세</text><line x1="${mx}" y1="68" x2="${mx}" y2="${B-8}" stroke="#b5452c" stroke-width="3"/><polygon points="${mx-8},${B-12} ${mx+8},${B-12} ${mx},${B+2}" fill="#b5452c"/>`);
  $("tl").innerHTML=s.join("");
 }
 function go(){const dy=+$("dy").value,a=+$("ag").value;if(!(dy>1950&&dy<=Y&&a>=18&&a<=110)){$("out").style.display="none";return}
  const d=Y-dy,a0=a-d;if(a0<10){$("out").style.display="none";return}
+ const a1=parseFloat($("a1").value),late=$("late").checked;
  $("out").style.display="block";draw(d,a0,a);
- const cur=STG.filter(s=>s.y<=d).pop();
- $("st").innerHTML=STG.map(s=>`<div class="${s===cur?"on":""}"><b>${s.t}</b>${s===cur?' <small style="color:#b5452c;font-weight:700">← 지금 이 구간</small>':""}<br>${s.d}</div>`).join("");
- let m=`<b>진단받은 지 ${d}년째</b>, ${a0}세에 진단받으셨습니다.<br>`;
- m+=d<3?"아직 초기지만, 진단 전 숨은 기간이 있었을 수 있어 <b>지금 기본 검사</b>가 가장 중요합니다.":d<10?"합병증이 <b>조용히 시작될 수 있는 구간</b>입니다. 증상이 없어도 매년 검사로 먼저 찾습니다.":d<20?"합병증이 <b>눈에 띄게 늘어나는 구간</b>입니다. 검사 결과를 지난번과 비교하며 관리합니다.":"오래 관리해 오신 만큼, 이제는 <b>심장·뇌혈관과 콩팥</b>을 특히 챙겨야 하는 구간입니다.";
- if(a0<45)m+="<br><small style='opacity:.9'>젊을 때 진단받으면 당뇨병과 함께할 시간이 길어 합병증이 쌓일 시간도 깁니다. 지금 관리가 앞으로 수십 년을 결정합니다.</small>";
- else if(a>=70)m+="<br><small style='opacity:.9'>나이가 많을수록 저혈당과 낙상을 피하면서 무리하지 않는 목표로 관리합니다.</small>";
+ let m=`<b>진단받은 지 약 ${d}년</b> · ${a0}세에 진단<br>`;
+ m+="당뇨병은 발견되기 전부터 시작됐을 수 있어서, 몇 년째인지만으로 합병증이 언제 생길지는 알 수 없습니다. ";
+ m+=d<3?"<b>초기일수록 기본 검사를 한 번에 마쳐 두는 것</b>이 중요합니다.":"<b>지금 검사가 잘 되어 있는지</b>를 먼저 확인해 보세요.";
+ if(late)m+="<br><small style='opacity:.92'>처음 혈당이 많이 높았거나 검진을 오래 거른 경우, 진단은 최근이어도 혈관은 더 오래 영향을 받았을 수 있습니다. 눈·콩팥·발 검사를 미루지 마세요.</small>";
+ if(a0<40)m+="<br><small style='opacity:.92'>젊을 때 진단받으면 당뇨병과 함께할 시간이 깁니다. 지금 관리가 앞으로 수십 년을 좌우합니다.</small>";
+ else if(a>=70)m+="<br><small style='opacity:.92'>저혈당과 낙상을 피하면서 무리하지 않는 목표로 관리합니다.</small>";
  $("me").innerHTML=m;
- const C=[["../exam/#fundus","안저 검사 (눈)","매년"],["../exam/#albumin","소변 알부민 + 콩팥 수치","매년"],["../exam/#foot","발 감각 검사 · 발 살피기","매년 · 발은 매일"]];
- if(d>=10||a>=60)C.push(["../exam/#carotid","경동맥 초음파 · 심혈관 위험 평가","의료진과 시기 결정"]);
- if(d>=10)C.push(["../exam/#auto","자율신경 검사","어지럼·소화·배뇨 증상이 있으면"]);
- $("ck").innerHTML="<ul class='dots'>"+C.map(c=>`<li><a href="${c[0]}"><b>${c[1]}</b></a> — ${c[2]}</li>`).join("")+"</ul><p style='font-size:14px;color:var(--mu);margin:6px 0 0'>검사 이름을 누르면 왜 하는지 영상으로 볼 수 있습니다.</p>";
+ const st=id=>$(id).checked?'<span class="tag ok">올해 확인 완료</span>':'<span class="tag need">올해 검사 필요</span>';
+ const E=[["../exam/#fundus","눈 — 안저 검사","진단 때 + 매년 · 정상이고 조절이 좋으면 1~2년 간격 가능",st("c_eye")],
+  ["../exam/#albumin","콩팥 — 소변 알부민 + 피검사","진단 때 + 매년 · 두 가지를 함께",st("c_kid")],
+  ["../exam/#foot","발 — 발 상태 + 감각 검사","진단 때 + 매년 · 집에서는 매일 발 살피기",st("c_foot")],
+  ["../exam/#auto","자율신경 — 증상 확인","일어설 때 어지럼·소화·배뇨 문제·저혈당을 잘 못 느낌 → 기간과 상관없이 말씀해 주세요",'<span class="tag info">매년 문진</span>'],
+  ["","심장·혈관 — 혈압·콜레스테롤·금연","진단 첫날부터 · 진료 때마다",'<span class="tag info">매 진료</span>']];
+ $("ex").innerHTML=E.map(e=>`<div><span>${e[0]?`<a href="${e[0]}">${e[1]}</a>`:`<b style="color:var(--nv)">${e[1]}</b>`}<br><small>${e[2]}</small></span>${e[3]}</div>`).join("");
+ const BR=[["7% 미만",17.5,a1<7],["7% 이상",32.0,a1>=7&&a1<8],["8% 이상",41.8,a1>=8&&a1<9],["9% 이상",50.1,a1>=9]];
+ $("a1bars").innerHTML=`<small style="color:var(--mu)">당화혈색소별 망막병증 비율 (진단받은 환자, 국내 조사)</small>`+BR.map(b=>`<div class="bar${a1>0&&b[2]?" on":""}"><span>${b[0]}${a1>0&&b[2]?" ← 나":""}</span><i style="width:${b[1]*1.6}%"></i><span>${b[1]}%</span></div>`).join("")+(a1>0?`<small style="color:var(--mu)">내 확률이 아니라, 같은 구간 환자들의 조사값입니다. 낮은 구간일수록 적었습니다.</small>`:"");
 }
-["dy","ag"].forEach(i=>$(i).addEventListener("input",go));
-const q=new URLSearchParams(location.search);if(q.get("y"))$("dy").value=q.get("y");if(q.get("a"))$("ag").value=q.get("a");go();
+["dy","ag","a1"].forEach(i=>$(i).addEventListener("input",go));["late","c_eye","c_kid","c_foot"].forEach(i=>$(i).addEventListener("change",go));
+const q=new URLSearchParams(location.search);if(q.get("y"))$("dy").value=q.get("y");if(q.get("a"))$("ag").value=q.get("a");if(q.get("h"))$("a1").value=q.get("h");go();
 </script>
 </body>
 </html>
