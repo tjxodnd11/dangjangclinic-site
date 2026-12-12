@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>당&amp;장내과 생활관리 | 합병증·식사·운동 교육 자료</title>
-<meta name="description" content="당&장내과의원이 진료실에서 설명드린 합병증·식사·운동 내용을 집에서 다시 보실 수 있도록 정리한 생활관리 자료입니다.">
-<meta property="og:title" content="당&장내과 생활관리">
-<meta property="og:description" content="합병증·식사·운동 교육 자료">
+<title>당&amp;장내과의원 | 아산 탕정 내분비내과·소화기내과</title>
+<meta name="description" content="아산 탕정 당&장내과의원. 내분비내과 원장과 소화기내과 원장이 함께 진료합니다. 당뇨병 식사·운동·합병증 검사 설명 자료도 보실 수 있습니다.">
+<meta property="og:title" content="당&장내과의원">
+<meta property="og:description" content="내분비내과·소화기내과가 함께 진료하는 내과의원">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 :root{--nv:#1f3554;--nv2:#16263d;--tc:#b5452c;--cr:#f6f1e7;--cr2:#efe8da;--ink:#1d1d1b;--mu:#6b6458;--ln:#ddd5c5}
@@ -38,27 +38,39 @@ nav.gnb a{text-decoration:none;color:#333;padding:22px 0;border-bottom:2px solid
 nav.gnb a:hover{color:var(--nv);border-bottom-color:var(--tc)}
 @media(min-width:960px){nav.gnb{display:flex}}
 /* hero: featured content */
-/* complication map */
-.map{background:#06142b;color:#fff;padding:0;overflow:hidden}
-.map .in{display:grid;gap:8px;padding-top:40px;padding-bottom:48px}
-@media(min-width:960px){.map .in{grid-template-columns:6fr 5fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}}
-.map .kick{font-size:14px;font-weight:700;color:#e3a58f}
-.map h1{margin:10px 0 0;font-size:31px;line-height:1.32;letter-spacing:-.04em;font-weight:800}
-@media(min-width:960px){.map h1{font-size:46px}}
-.map .lead{margin:16px 0 0;color:rgba(255,255,255,.78);font-size:16.5px;max-width:34em}
-.fig{position:relative;margin:0 auto;width:100%;max-width:420px;aspect-ratio:560/720}
-@media(min-width:960px){.fig{max-width:480px;grid-column:2;grid-row:1/3}}
-.fig img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--tc);color:#fff;font-size:14px;font-weight:800;line-height:30px;text-align:center;text-decoration:none;box-shadow:0 0 0 4px rgba(181,69,44,.28)}
-.pin:hover{background:#fff;color:var(--tc)}
-.parts{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
-.parts a{display:grid;grid-template-columns:30px 88px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none}
-.parts .n{width:26px;height:26px;border-radius:50%;background:var(--tc);font-size:13px;font-weight:800;line-height:26px;text-align:center}
-.parts img{width:88px;aspect-ratio:16/9;object-fit:cover}
-.parts b{display:block;font-size:17px;letter-spacing:-.02em}
-.parts span{display:block;font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
-.parts a:hover b{color:#e3a58f}
-.map .more{display:inline-block;margin-top:20px;font-weight:700;font-size:15px;color:#fff;text-decoration:none;border-bottom:2px solid var(--tc);padding-bottom:2px}
+/* intro */
+.intro{background:var(--cr);padding:0}
+.intro .in{display:grid;gap:36px;padding-top:48px;padding-bottom:56px}
+@media(min-width:960px){.intro .in{grid-template-columns:5fr 6fr;gap:64px;align-items:center;padding-top:80px;padding-bottom:88px}}
+.intro .kick{font-size:14px;font-weight:700;color:var(--tc)}
+.intro h1{margin:10px 0 0;font-size:31px;line-height:1.36;letter-spacing:-.04em;font-weight:800;color:var(--nv)}
+@media(min-width:960px){.intro h1{font-size:46px}}
+.intro .lead{margin:18px 0 0;color:#4a463f;font-size:16.5px;max-width:30em}
+.intro .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
+.intro .acts .btn{margin-top:0}
+.intro .acts .tl{margin-top:0}
+.deps{display:grid;gap:14px}
+@media(min-width:640px){.deps{grid-template-columns:1fr 1fr}}
+.dep{background:#fff;border-top:3px solid var(--nv);padding:24px 22px 22px}
+.dep.g{border-top-color:var(--tc)}
+.dep small{display:block;font-size:13px;font-weight:700;color:var(--mu)}
+.dep h2{margin:4px 0 6px;font-size:23px;letter-spacing:-.035em;line-height:1.3;color:var(--nv)}
+.dep p{margin:0 0 12px;font-size:15px;color:#4a463f;line-height:1.6}
+.dep ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.dep li{padding:9px 0;border-bottom:1px solid #eee7da;font-size:15.5px;font-weight:600}
+.dep li span{display:block;font-size:13.5px;font-weight:400;color:var(--mu)}
+.together{margin:16px 0 0;font-size:14.5px;color:#4a463f}
+/* complication exams */
+.cx{background:var(--cr2)}
+.cx .lead{margin:16px 0 0;color:#4a463f;max-width:40em}
+.cxl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 32px;counter-reset:c}
+@media(min-width:760px){.cxl{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.cxl{grid-template-columns:1fr 1fr 1fr}}
+.cxl a{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:18px 0;border-bottom:1px solid var(--ln);text-decoration:none}
+.cxl a::before{counter-increment:c;content:counter(c,decimal-leading-zero);grid-row:1/3;font-size:15px;font-weight:700;color:var(--tc);line-height:1.6}
+.cxl b{font-size:18px;letter-spacing:-.02em;color:var(--nv)}
+.cxl span{font-size:14.5px;color:#555;line-height:1.55}
+.cxl a:hover b{color:var(--tc)}
 /* meal block */
 .meal{background:var(--cr)}
 .meal .in{display:grid;gap:32px}
@@ -71,8 +83,6 @@ nav.gnb a:hover{color:var(--nv);border-bottom-color:var(--tc)}
 .btn:hover{background:var(--tc)}
 .meal .plate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .meal .plate img{width:100%;aspect-ratio:1;object-fit:cover;background:#f1ebdf}
-.bridge{background:var(--cr);padding:56px 0 0}
-.meal{padding-top:36px}
 .bridge p{margin:0;font-size:15px;font-weight:700;color:var(--tc)}
 .bridge h2{margin:6px 0 0;font-size:24px;letter-spacing:-.035em;line-height:1.4}
 @media(min-width:960px){.bridge h2{font-size:30px}}
@@ -169,40 +179,47 @@ footer b{color:#ddd6c7}
 <body>
 <!--PV--><div class="pv">미리보기 · 노란 표시는 원장님 확인이 필요한 곳입니다</div><!--/PV-->
 <div class="util"><div class="in">
-<span class="nm">당&amp;장내과의원 환자 교육 자료</span>
+<span class="nm">아산 탕정 · 내분비내과와 소화기내과가 함께 진료합니다</span>
 <a href="#clinic">병원 안내</a>
 <a href="tel:0414247582">전화 041-424-7582</a>
 </div></div>
 <header><div class="in">
-<a class="logo" href="#top"><b>당<i>&amp;</i>장내과 생활관리</b><small>진료실에서 들은 설명, 집에서 다시 보기</small></a>
+<a class="logo" href="#top"><b>당<i>&amp;</i>장내과의원</b><small>내분비내과 · 소화기내과</small></a>
 <nav class="gnb" aria-label="주요 메뉴"><a href="edu/exam/">합병증</a><a href="edu/m/">식사</a><a href="edu/ex/">운동</a><a href="edu/gdm/">임신성 당뇨병</a><a href="#clinic">병원 안내</a></nav>
 </div></header>
 
 <main id="top">
-<section class="map"><div class="in">
+<section class="intro"><div class="in">
 <div>
-<span class="kick">당뇨병 합병증</span>
-<h1>당뇨병 합병증,<br>몸 어디를 살펴보나요</h1>
-<p class="lead">혈당이 오래 높으면 눈과 콩팥의 작은 혈관, 심장과 목의 큰 혈관, 손발의 신경에 변화가 생길 수 있습니다. 증상이 없을 때 검사로 먼저 살펴보고, 생활관리로 늦춥니다.</p>
+<span class="kick">아산 탕정 · 내분비내과와 소화기내과</span>
+<h1>당을 보는 의사와<br>장을 보는 의사가<br>함께 진료합니다</h1>
+<p class="lead">당&amp;장내과의원은 내분비내과 원장과 소화기내과 원장이 함께 진료하는 내과의원입니다. 오래 관리해야 하는 병은 꾸준히, 검사가 필요한 증상은 한 병원에서 같이 봅니다.</p>
+<div class="acts"><a class="btn" href="#edu">생활관리 자료 보기</a><a class="tl" href="#clinic">진료시간 · 오시는 길</a></div>
 </div>
-<figure class="fig" style="margin:8px auto 0">
-<img src="home/body.jpg" alt="혈관이 보이는 사람 전신 그림. 번호는 합병증 검사로 살펴보는 부위입니다" width="560" height="720">
-<a class="pin" href="edu/exam/#fundus" style="left:47%;top:7.5%" aria-label="눈 검사 설명">1</a><a class="pin" href="edu/exam/#carotid" style="left:44%;top:15%" aria-label="목의 경동맥 검사 설명">2</a><a class="pin" href="edu/exam/#pwv" style="left:47%;top:26%" aria-label="혈관 탄력 검사 설명">3</a><a class="pin" href="edu/exam/#albumin" style="left:40%;top:37%" aria-label="콩팥 검사 설명">4</a><a class="pin" href="edu/exam/#auto" style="left:50%;top:33%" aria-label="자율신경 검사 설명">5</a><a class="pin" href="edu/exam/#foot" style="left:30%;top:93%" aria-label="발과 감각 신경 검사 설명">6</a>
-</figure>
 <div>
-<ol class="parts">
-<li><a href="edu/exam/#fundus"><span class="n">1</span><img src="home/eye.jpg" alt="" width="640" height="360" loading="lazy"><div><b>눈</b><span>망막의 작은 혈관을 안저 사진으로 봅니다</span></div></a></li>
-<li><a href="edu/exam/#carotid"><span class="n">2</span><img src="home/carotid.jpg" alt="" width="640" height="360" loading="lazy"><div><b>목의 경동맥</b><span>뇌로 가는 큰 혈관의 벽을 초음파로 봅니다</span></div></a></li>
-<li><a href="edu/exam/#pwv"><span class="n">3</span><img src="home/pwv.jpg" alt="" width="640" height="360" loading="lazy"><div><b>혈관 탄력</b><span>심장에서 손발까지 혈관이 얼마나 유연한지 봅니다</span></div></a></li>
-<li><a href="edu/exam/#albumin"><span class="n">4</span><img src="home/kidney.jpg" alt="" width="640" height="360" loading="lazy"><div><b>콩팥</b><span>소변 알부민과 혈액 검사로 콩팥 기능을 봅니다</span></div></a></li>
-<li><a href="edu/exam/#auto"><span class="n">5</span><img src="home/auto.jpg" alt="" width="640" height="360" loading="lazy"><div><b>자율신경</b><span>심장 박동, 혈압, 위장처럼 저절로 조절되는 기능을 봅니다</span></div></a></li>
-<li><a href="edu/exam/#foot"><span class="n">6</span><img src="home/foot.jpg" alt="" width="640" height="360" loading="lazy"><div><b>발과 감각 신경</b><span>발 피부와 감각이 어떤지 직접 살펴봅니다</span></div></a></li>
-</ol>
-<a class="more" href="edu/exam/">합병증 검사 설명 전체 보기</a>
+<div class="deps">
+<div class="dep"><small>내분비내과</small><h2>당뇨병 · 갑상선</h2><p>혈당과 호르몬, 혈관 건강을 오래 함께 관리합니다.</p>
+<ul><li>당뇨병<span>약·인슐린 조절, 합병증 정기 검사</span></li><li>갑상선<span>기능 이상, 결절 초음파 추적</span></li><li>고혈압 · 고지혈증<span>심장과 혈관을 함께 봅니다</span></li><li>임신성 당뇨병<span>혈당 목표와 출산 후 검사</span></li></ul></div>
+<div class="dep g"><small>소화기내과</small><h2>위 · 장 · 간</h2><p>속쓰림, 복통, 배변 변화부터 정기 내시경까지 봅니다.</p>
+<ul><li>위내시경 · 대장내시경<span>수면 · 일반<mark class="chk">확인 필요</mark></span></li><li>복부 초음파<span>간 · 담낭 · 췌장 · 신장</span></li><li>위염 · 역류성 식도염<span>헬리코박터 검사</span></li><li>간 질환<span>지방간, 간수치 이상</span></li></ul></div>
+</div>
+<p class="together">감기, 장염 같은 일반 내과 진료와 예방접종도 합니다.<mark class="chk">확인 필요</mark></p>
 </div>
 </div></section>
 
-<div class="bridge"><div class="in"><p>합병증을 늦추는 생활관리</p><h2>매일 하는 식사와 운동에서 시작합니다</h2></div></div>
+<section id="edu"><div class="in">
+<div class="sh"><h2>생활관리 자료</h2><span>모두 휴대폰으로 보실 수 있습니다</span></div>
+<div class="tiles">
+<a class="tile" href="edu/m/"><div class="im"><img src="edu/img/F004.webp" alt="" loading="lazy"></div><h3>식사 교육</h3><p>식사 유형 12가지, 내 접시 채우기, 하루 식단 예시, 과일 1회분.</p><span class="meta">읽는 자료</span></a>
+<a class="tile" href="edu/food/"><div class="im"><img src="edu/img/F012.webp" alt="" loading="lazy"></div><h3>식품교환표</h3><p>음식 이름으로 찾아보는 1교환 단위. 밥 ⅓공기와 바꿔 먹을 수 있는 것들.</p><span class="meta">찾아보기</span></a>
+<a class="tile" href="edu/ex/"><div class="im"><img src="edu/ex/v/EX-12.jpg" alt="" loading="lazy"></div><h3>운동 교육 영상</h3><p>걷기, 근력, 균형. 집에서 따라 하는 1분짜리 영상 14편.</p><span class="meta">영상 14편</span></a>
+<a class="tile" href="edu/exam/"><div class="im"><img src="edu/exam/v/carotid.jpg" alt="" loading="lazy"></div><h3>합병증 검사, 왜 하나요?</h3><p>눈, 콩팥, 발, 자율신경, 경동맥, 동맥경화도. 검사마다 무엇을 보는지 설명합니다.</p><span class="meta">영상 6편</span></a>
+<a class="tile" href="edu/course/"><div class="im"><img src="edu/exam/v/auto.jpg" alt="" loading="lazy"></div><h3>내 당뇨병은 지금 어디쯤?</h3><p>진단받은 해와 나이를 넣으면, 어떤 합병증을 언제부터 살펴야 하는지 보여 줍니다.</p><span class="meta">계산해 보기</span></a>
+<a class="tile" href="edu/gdm/"><div class="im"><img src="edu/gdm/gdm.jpg" alt="" loading="lazy"></div><h3>임신성 당뇨병</h3><p>목표 혈당, 식사, 운동, 인슐린, 출산 후 검사까지 다섯 편으로 나눠 설명합니다.</p><span class="meta">영상 5편</span></a>
+</div>
+</div></section>
+
+
 
 <section class="meal"><div class="in">
 <div>
@@ -229,17 +246,14 @@ footer b{color:#ddd6c7}
 </div>
 </div></section>
 
-<section><div class="in">
-<div class="sh"><h2>생활관리 자료</h2><span>모두 휴대폰으로 보실 수 있습니다</span></div>
-<div class="tiles">
-<a class="tile" href="edu/m/"><div class="im"><img src="edu/img/F004.webp" alt="" loading="lazy"></div><h3>식사 교육</h3><p>식사 유형 12가지, 내 접시 채우기, 하루 식단 예시, 과일 1회분.</p><span class="meta">읽는 자료</span></a>
-<a class="tile" href="edu/food/"><div class="im"><img src="edu/img/F012.webp" alt="" loading="lazy"></div><h3>식품교환표</h3><p>음식 이름으로 찾아보는 1교환 단위. 밥 ⅓공기와 바꿔 먹을 수 있는 것들.</p><span class="meta">찾아보기</span></a>
-<a class="tile" href="edu/ex/"><div class="im"><img src="edu/ex/v/EX-12.jpg" alt="" loading="lazy"></div><h3>운동 교육 영상</h3><p>걷기, 근력, 균형. 집에서 따라 하는 1분짜리 영상 14편.</p><span class="meta">영상 14편</span></a>
-<a class="tile" href="edu/exam/"><div class="im"><img src="edu/exam/v/carotid.jpg" alt="" loading="lazy"></div><h3>합병증 검사, 왜 하나요?</h3><p>눈, 콩팥, 발, 자율신경, 경동맥, 동맥경화도. 검사마다 무엇을 보는지 설명합니다.</p><span class="meta">영상 6편</span></a>
-<a class="tile" href="edu/course/"><div class="im"><img src="edu/exam/v/auto.jpg" alt="" loading="lazy"></div><h3>내 당뇨병은 지금 어디쯤?</h3><p>진단받은 해와 나이를 넣으면, 어떤 합병증을 언제부터 살펴야 하는지 보여 줍니다.</p><span class="meta">계산해 보기</span></a>
-<a class="tile" href="edu/gdm/"><div class="im"><img src="edu/gdm/gdm.jpg" alt="" loading="lazy"></div><h3>임신성 당뇨병</h3><p>목표 혈당, 식사, 운동, 인슐린, 출산 후 검사까지 다섯 편으로 나눠 설명합니다.</p><span class="meta">영상 5편</span></a>
-</div>
+<section class="cx"><div class="in">
+<div class="sh"><h2>당뇨병 정기 검사, 무엇을 보나요</h2><span>항목마다 짧은 설명 영상이 있습니다</span></div>
+<p class="lead">당뇨병이 있으면 증상이 없어도 정기적으로 몸 곳곳을 살펴봅니다. 미리 알아 두면 검사가 한결 편합니다.</p>
+<ol class="cxl"><li><a href="edu/exam/#fundus"><b>눈</b><span>망막의 작은 혈관을 안저 사진으로 봅니다</span></a></li><li><a href="edu/exam/#carotid"><b>목의 경동맥</b><span>뇌로 가는 큰 혈관의 벽을 초음파로 봅니다</span></a></li><li><a href="edu/exam/#pwv"><b>혈관 탄력</b><span>팔다리 혈압과 맥파로 혈관이 얼마나 유연한지 봅니다</span></a></li><li><a href="edu/exam/#albumin"><b>콩팥</b><span>소변 알부민과 혈액 검사로 콩팥 기능을 봅니다</span></a></li><li><a href="edu/exam/#auto"><b>자율신경</b><span>심장 박동처럼 저절로 조절되는 기능을 봅니다</span></a></li><li><a href="edu/exam/#foot"><b>발과 감각 신경</b><span>발 피부와 감각이 어떤지 직접 살펴봅니다</span></a></li></ol>
+<a class="tl" href="edu/exam/">검사 설명 전체 보기</a>
 </div></section>
+
+
 
 <section class="start"><div class="in">
 <div>
