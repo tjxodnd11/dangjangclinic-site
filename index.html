@@ -59,6 +59,18 @@ nav.gnb a:hover{color:var(--nv);border-bottom-color:var(--tc)}
 .tl2 span{display:block;margin-top:2px;font-size:14.5px;color:#555;line-height:1.5}
 .tl2 i{font-style:normal;color:var(--tc);font-weight:700;font-size:18px}
 .tl2 a:hover b{color:var(--tc)}
+/* in-page panes */
+.tl2 li.open{grid-column:1/-1}
+.tl2 li.open>a{border-bottom-color:transparent}
+.tl2 li.open>a i{transform:rotate(90deg)}
+.tl2 i{transition:transform .2s}
+.pane{background:var(--cr);border:1px solid var(--ln);border-top:3px solid var(--nv);margin:0 0 18px}
+.pane .ph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);position:sticky;top:var(--hh,60px);background:var(--cr);z-index:2}
+.pane .ph b{color:var(--nv);font-size:16px}
+.pane button{font:inherit;font-size:15px;font-weight:700;color:var(--tc);background:none;border:1px solid var(--ln);padding:6px 12px;cursor:pointer}
+.pane iframe{display:block;width:100%;border:0;height:80vh;background:var(--cr)}
+.pane .pf{text-align:center;padding:10px 0 14px}
+.pane .ld{padding:28px 16px;color:var(--mu);text-align:center}
 /* complication exams */
 .cx{background:var(--cr2)}
 .cx .lead{margin:16px 0 0;color:#4a463f;max-width:40em}
@@ -176,7 +188,7 @@ footer b{color:#ddd6c7}
 </script>
 </head>
 <body>
-<!--PV--><div class="pv">미리보기 · 노란 표시는 원장님 확인이 필요한 곳입니다</div><!--/PV-->
+<!--PV--><div class="pv">미리보기 · 영상은 여기서 재생되지 않고, 실제 사이트에서 재생됩니다</div><!--/PV-->
 <div class="util"><div class="in">
 <span class="nm">당&amp;장내과의원 생활관리 자료실</span>
 <a href="#clinic">진료시간 · 오시는 길</a>
@@ -185,7 +197,7 @@ footer b{color:#ddd6c7}
 </div></div>
 <header><div class="in">
 <a class="logo" href="#top"><b>당<i>&amp;</i>장내과의원</b><small>생활관리 자료실</small></a>
-<nav class="gnb" aria-label="주요 메뉴"><a href="edu/m/">식사</a><a href="edu/ex/">운동</a><a href="edu/exam/">합병증 검사</a><a href="edu/gdm/">임신성 당뇨병</a><a href="#clinic">병원 안내</a></nav>
+<nav class="gnb" aria-label="주요 메뉴"><a href="edu/m/" data-p="m">식사</a><a href="edu/ex/" data-p="ex">운동</a><a href="edu/exam/" data-p="exam">합병증 검사</a><a href="edu/gdm/" data-p="gdm">임신성 당뇨병</a><a href="#clinic">병원 안내</a></nav>
 </div></header>
 
 <main id="top">
@@ -196,33 +208,33 @@ footer b{color:#ddd6c7}
 </div></section>
 
 <section class="taps" id="edu"><div class="in">
-<h2>보고 싶은 자료를 눌러 주세요</h2>
+<h2>보고 싶은 자료를 눌러 주세요. 이 화면 안에서 바로 펼쳐집니다.</h2>
 <ul class="tl2">
-<li><a href="edu/m/"><img src="edu/img/F004.webp" alt="" width="208" height="156"><div><b>식사 교육</b><span>진료실에서 받은 식사 유형 고르기, 내 접시 채우기</span></div><i aria-hidden="true">›</i></a></li>
-<li><a href="edu/ex/"><img src="edu/ex/v/EX-12.jpg" alt="" width="208" height="156"><div><b>운동 영상</b><span>걷기 · 근력 · 균형, 집에서 따라 하는 1분 영상</span></div><i aria-hidden="true">›</i></a></li>
-<li><a href="edu/exam/"><img src="edu/exam/v/carotid.jpg" alt="" width="208" height="156"><div><b>합병증 검사 설명</b><span>눈 · 콩팥 · 발 · 혈관 검사가 무엇을 보는지</span></div><i aria-hidden="true">›</i></a></li>
-<li><a href="edu/food/"><img src="edu/img/F012.webp" alt="" width="208" height="156"><div><b>식품교환표</b><span>음식 이름으로 찾는 1교환 양</span></div><i aria-hidden="true">›</i></a></li>
-<li><a href="edu/course/"><img src="edu/exam/v/auto.jpg" alt="" width="208" height="156"><div><b>내 당뇨병은 지금 어디쯤?</b><span>진단받은 해를 넣으면 챙길 검사를 보여 줍니다</span></div><i aria-hidden="true">›</i></a></li>
-<li><a href="edu/gdm/"><img src="edu/gdm/gdm.jpg" alt="" width="208" height="156"><div><b>임신성 당뇨병</b><span>혈당 목표, 식사, 출산 후 검사까지</span></div><i aria-hidden="true">›</i></a></li>
+<li id="t-m"><a href="edu/m/" data-p="m" aria-expanded="false"><img src="edu/img/F004.webp" alt="" width="208" height="156"><div><b>식사 교육</b><span>진료실에서 받은 식사 유형 고르기, 내 접시 채우기</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
+<li id="t-ex"><a href="edu/ex/" data-p="ex" aria-expanded="false"><img src="edu/ex/v/EX-12.jpg" alt="" width="208" height="156"><div><b>운동 영상</b><span>걷기 · 근력 · 균형, 집에서 따라 하는 1분 영상</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
+<li id="t-exam"><a href="edu/exam/" data-p="exam" aria-expanded="false"><img src="edu/exam/v/carotid.jpg" alt="" width="208" height="156"><div><b>합병증 검사 설명</b><span>눈 · 콩팥 · 발 · 혈관 검사가 무엇을 보는지</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
+<li id="t-food"><a href="edu/food/" data-p="food" aria-expanded="false"><img src="edu/img/F012.webp" alt="" width="208" height="156"><div><b>식품교환표</b><span>음식 이름으로 찾는 1교환 양</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
+<li id="t-course"><a href="edu/course/" data-p="course" aria-expanded="false"><img src="edu/exam/v/auto.jpg" alt="" width="208" height="156"><div><b>내 당뇨병은 지금 어디쯤?</b><span>진단받은 해를 넣으면 챙길 검사를 보여 줍니다</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
+<li id="t-gdm"><a href="edu/gdm/" data-p="gdm" aria-expanded="false"><img src="edu/gdm/gdm.jpg" alt="" width="208" height="156"><div><b>임신성 당뇨병</b><span>혈당 목표, 식사, 출산 후 검사까지</span></div><i aria-hidden="true">›</i></a><div class="pane" hidden></div></li>
 </ul>
 </div></section>
 
 <section class="cx"><div class="in">
 <div class="sh"><h2>오늘 받은 검사, 무엇을 봤을까요</h2><span>항목마다 짧은 설명 영상이 있습니다</span></div>
 <p class="lead">당뇨병 정기 검사는 증상이 없어도 몸 곳곳을 살펴봅니다. 받은 검사를 눌러 다시 보세요.</p>
-<ol class="cxl"><li><a href="edu/exam/#fundus"><b>눈</b><span>망막의 작은 혈관을 안저 사진으로 봅니다</span></a></li><li><a href="edu/exam/#carotid"><b>목의 경동맥</b><span>뇌로 가는 큰 혈관의 벽을 초음파로 봅니다</span></a></li><li><a href="edu/exam/#pwv"><b>혈관 탄력</b><span>팔다리 혈압과 맥파로 혈관이 얼마나 유연한지 봅니다</span></a></li><li><a href="edu/exam/#albumin"><b>콩팥</b><span>소변 알부민과 혈액 검사로 콩팥 기능을 봅니다</span></a></li><li><a href="edu/exam/#auto"><b>자율신경</b><span>심장 박동처럼 저절로 조절되는 기능을 봅니다</span></a></li><li><a href="edu/exam/#foot"><b>발과 감각 신경</b><span>발 피부와 감각이 어떤지 직접 살펴봅니다</span></a></li></ol>
-<a class="tl" href="edu/exam/">검사 설명 전체 보기</a>
+<ol class="cxl"><li><a href="edu/exam/#fundus" data-p="exam" data-a="fundus"><b>눈</b><span>망막의 작은 혈관을 안저 사진으로 봅니다</span></a></li><li><a href="edu/exam/#carotid" data-p="exam" data-a="carotid"><b>목의 경동맥</b><span>뇌로 가는 큰 혈관의 벽을 초음파로 봅니다</span></a></li><li><a href="edu/exam/#pwv" data-p="exam" data-a="pwv"><b>혈관 탄력</b><span>팔다리 혈압과 맥파로 혈관이 얼마나 유연한지 봅니다</span></a></li><li><a href="edu/exam/#albumin" data-p="exam" data-a="albumin"><b>콩팥</b><span>소변 알부민과 혈액 검사로 콩팥 기능을 봅니다</span></a></li><li><a href="edu/exam/#auto" data-p="exam" data-a="auto"><b>자율신경</b><span>심장 박동처럼 저절로 조절되는 기능을 봅니다</span></a></li><li><a href="edu/exam/#foot" data-p="exam" data-a="foot"><b>발과 감각 신경</b><span>발 피부와 감각이 어떤지 직접 살펴봅니다</span></a></li></ol>
+<a class="tl" href="edu/exam/" data-p="exam">검사 설명 전체 보기</a>
 </div></section>
 
 <section class="foods"><div class="in">
 <div class="sh"><h2>이만큼이 1교환입니다</h2><span>더 많은 음식은 식품교환표에서</span></div>
 <div class="strip">
-<a href="edu/food/"><img src="edu/img/F001.webp" alt="" loading="lazy"><span>쌀밥</span><small>⅓공기</small></a>
-<a href="edu/food/"><img src="edu/img/F014.webp" alt="" loading="lazy"><span>고구마</span><small>중간 것 ½개 (70g)</small></a>
-<a href="edu/food/"><img src="edu/img/F009.webp" alt="" loading="lazy"><span>사과</span><small>중간 것 ½개</small></a>
-<a href="edu/food/"><img src="edu/img/F010.webp" alt="" loading="lazy"><span>바나나</span><small>중간 것 ⅔개</small></a>
-<a href="edu/food/"><img src="edu/img/F016.webp" alt="" loading="lazy"><span>포도</span><small>작은 알 19알</small></a>
-<a href="edu/food/"><img src="edu/img/F020.webp" alt="" loading="lazy"><span>귤</span><small>큰 것 1개</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F001.webp" alt="" loading="lazy"><span>쌀밥</span><small>⅓공기</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F014.webp" alt="" loading="lazy"><span>고구마</span><small>중간 것 ½개 (70g)</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F009.webp" alt="" loading="lazy"><span>사과</span><small>중간 것 ½개</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F010.webp" alt="" loading="lazy"><span>바나나</span><small>중간 것 ⅔개</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F016.webp" alt="" loading="lazy"><span>포도</span><small>작은 알 19알</small></a>
+<a href="edu/food/" data-p="food"><img src="edu/img/F020.webp" alt="" loading="lazy"><span>귤</span><small>큰 것 1개</small></a>
 </div>
 </div></section>
 </main>
@@ -256,6 +268,45 @@ footer b{color:#ddd6c7}
 <p>© 2026 당&amp;장내과의원</p>
 </div></footer>
 
-<nav class="bar" aria-label="빠른 메뉴"><a href="edu/m/">식사</a><a href="edu/ex/">운동</a><a href="edu/exam/">합병증</a><a href="tel:0414247582">전화</a></nav>
+<nav class="bar" aria-label="빠른 메뉴"><a href="edu/m/" data-p="m">식사</a><a href="edu/ex/" data-p="ex">운동</a><a href="edu/exam/" data-p="exam">합병증</a><a href="tel:0414247582">전화</a></nav>
+<script>
+(function(){
+var U={m:"edu/m/index.html",ex:"edu/ex/index.html",exam:"edu/exam/index.html",food:"edu/food/index.html",course:"edu/course/index.html",gdm:"edu/gdm/index.html"};
+var T={m:"식사 교육",ex:"운동 영상",exam:"합병증 검사 설명",food:"식품교환표",course:"내 당뇨병은 지금 어디쯤?",gdm:"임신성 당뇨병"};
+var cur=null;document.documentElement.style.setProperty("--hh",hdrH()+"px");
+function hdrH(){var h=document.querySelector("header");return h?h.getBoundingClientRect().height:0}
+function goTo(el,extra){var y=el.getBoundingClientRect().top+window.pageYOffset-hdrH()-8+(extra||0);window.scrollTo({top:y,behavior:"smooth"})}
+function fit(f){try{var d=f.contentDocument;if(!d||!d.body)return false;
+ if(!d.getElementById("dj-in")){var st=d.createElement("style");st.id="dj-in";st.textContent="header.top{display:none}.wrap{padding-top:6px}";d.head.appendChild(st);
+  d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");
+   var mm=a.pathname.match(/\/(m|ex|exam|food|course|gdm)\/(index\.html)?$/);
+   if(h==="../"||h==="../index.html"){e.preventDefault();close(true)}
+   else if(mm&&mm[1]!==cur){e.preventDefault();open(mm[1],a.hash?a.hash.slice(1):null,true)}
+   else if(a.hash&&a.pathname===f.contentWindow.location.pathname){var t=d.getElementById(a.hash.slice(1));if(t){e.preventDefault();goTo(f,t.getBoundingClientRect().top)}}
+  })}
+ var set=function(){f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"};set();
+ if(window.ResizeObserver&&!d._ro){d._ro=new ResizeObserver(set);d._ro.observe(d.body)}
+ return true}catch(e){return false}}
+function close(back){if(!cur)return;var li=document.getElementById("t-"+cur),p=li.querySelector(".pane");p.hidden=true;p.innerHTML="";li.classList.remove("open");li.querySelector("a").setAttribute("aria-expanded","false");cur=null;
+ if(back&&history.state&&history.state.dj)history.replaceState(null,"",location.pathname+location.search);goTo(li)}
+function open(k,anc,push){if(!U[k])return;
+ if(cur===k&&!anc){close(push);return}
+ if(cur&&cur!==k){var o=document.getElementById("t-"+cur),op=o.querySelector(".pane");op.hidden=true;op.innerHTML="";o.classList.remove("open");o.querySelector("a").setAttribute("aria-expanded","false")}
+ var li=document.getElementById("t-"+k),p=li.querySelector(".pane");
+ if(cur!==k){cur=k;li.classList.add("open");li.querySelector("a").setAttribute("aria-expanded","true");
+  p.innerHTML='<div class="ph"><b>'+T[k]+'</b><button type="button">접기</button></div><div class="ld">불러오는 중입니다</div><iframe title="'+T[k]+'" src="'+U[k]+'"></iframe><div class="pf"><button type="button">접고 목록으로</button></div>';
+  p.hidden=false;
+  p.querySelectorAll("button").forEach(function(b){b.onclick=function(){close(true)}});
+  var f=p.querySelector("iframe"),nl=0;f.addEventListener("load",function(){var ld=p.querySelector(".ld");if(ld)ld.remove();var ok=fit(f);if(nl++&&!anc){goTo(p);return}
+   if(anc&&ok){var t=f.contentDocument.getElementById(anc);if(t){setTimeout(function(){goTo(f,t.getBoundingClientRect().top)},150);anc=null;return}}
+  });
+ }else{var f2=p.querySelector("iframe");if(anc&&fit(f2)){var t2=f2.contentDocument.getElementById(anc);if(t2){goTo(f2,t2.getBoundingClientRect().top);return}}}
+ if(push){var u="#"+k+(anc?"-"+anc:"");if(history.state&&history.state.dj)history.replaceState({dj:k},"",u);else history.pushState({dj:k},"",u)}
+ goTo(li)}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-p]");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(a.getAttribute("data-p"),a.getAttribute("data-a"),true)});
+window.addEventListener("popstate",function(e){var s=e.state&&e.state.dj;if(s){if(s!==cur)open(s,null,false)}else if(cur)close(false)});
+var h=location.hash.slice(1).split("-");if(U[h[0]]){history.replaceState({dj:h[0]},"");open(h[0],h[1]||null,false)}
+})();
+</script>
 </body>
 </html>
