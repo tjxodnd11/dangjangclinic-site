@@ -293,7 +293,7 @@ function open(k,anc,push){if(!U[k])return;
  if(cur===k&&!anc){close(push);return}
  if(cur&&cur!==k){var o=document.getElementById("t-"+cur),op=o.querySelector(".pane");op.hidden=true;op.innerHTML="";o.classList.remove("open");o.querySelector("a").setAttribute("aria-expanded","false")}
  var li=document.getElementById("t-"+k),p=li.querySelector(".pane");
- if(cur!==k){cur=k;li.classList.add("open");li.querySelector("a").setAttribute("aria-expanded","true");
+ if(cur!==k){cur=k;try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"open-"+k,title:T[k]+" 펼침",event:true})}catch(e){}li.classList.add("open");li.querySelector("a").setAttribute("aria-expanded","true");
   p.innerHTML='<div class="ph"><b>'+T[k]+'</b><button type="button">접기</button></div><div class="ld">불러오는 중입니다</div><iframe title="'+T[k]+'" src="'+U[k]+'"></iframe><div class="pf"><button type="button">접고 목록으로</button></div>';
   p.hidden=false;
   p.querySelectorAll("button").forEach(function(b){b.onclick=function(){close(true)}});
@@ -308,5 +308,6 @@ window.addEventListener("popstate",function(e){var s=e.state&&e.state.dj;if(s){i
 var h=location.hash.slice(1).split("-");if(U[h[0]]){history.replaceState({dj:h[0]},"");open(h[0],h[1]||null,false)}
 })();
 </script>
+<script data-goatcounter="https://GC_CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
