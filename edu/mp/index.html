@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 식사 패턴 · 당&amp;장내과의원</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.step{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.step .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--nv);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step b{color:var(--nv)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:15px;border:1px solid var(--ln);border-radius:12px;padding:10px;background:#fff}
+select{font:inherit;font-size:17px;padding:6px 8px;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{font:inherit;font-weight:700;border-radius:12px;padding:11px 18px;border:0;cursor:pointer}
+.b1{background:var(--tc);color:#fff}.b2{background:#fff;color:var(--nv);border:1px solid var(--nv)}
+pre.pr{white-space:pre-wrap;font-size:13.5px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px;max-height:220px;overflow:auto;margin:8px 0 0}
+#msg{font-size:15px;color:var(--tc);font-weight:700;min-height:1em}
+#rep{display:none}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}
+.sum div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+.sum small{display:block;color:var(--mu);font-size:13px}.sum b{font-size:22px;color:var(--nv)}.sum span{font-size:14px;color:var(--mu)}
+.sum .bad b{color:var(--tc)}
+.fix{background:#fff;border:2px solid var(--nv);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.fix h3{margin:0 0 4px;font-size:19px;color:var(--nv);display:flex;gap:8px;align-items:center}
+.fix h3 .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.fix p{margin:4px 0 0;font-size:16.5px}.fix .ex{font-size:15px;color:var(--mu)}
+.good{background:#eef3ec;border-radius:14px;padding:10px 14px;font-size:16px;margin:0 0 14px;color:#2d4a2a}
+svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mu);margin:6px 2px 0}
+table.lg{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+table.lg th,table.lg td{border-bottom:1px solid var(--ln);padding:6px 5px;text-align:left;vertical-align:top}
+table.lg th{background:var(--nv);color:#fff;font-weight:700}
+table.lg td.o{color:var(--tc);font-weight:700}
+details summary{cursor:pointer;color:var(--nv);font-weight:700}
+.note{font-size:14px;color:var(--mu)}
+@media print{
+ body{background:#fff;font-size:11pt}.wrap{max-width:none;padding:0}.noprint{display:none!important}
+ #rep{display:block!important}.fix{break-inside:avoid;padding:8px 12px}.fix p{font-size:11pt}h2{margin:12px 0 6px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:10mm 12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">당&amp;장내과의원 · 환자 교육</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
+
+<div class="noprint">
+<h1>내 식사 패턴 3일</h1>
+<p class="lead">사흘 동안 먹은 것을 사진으로 남기면, 언제·무엇을·얼마나 드시는지 한눈에 보고 <b>꼭 바꿀 것 3가지</b>만 골라 드려요.</p>
+
+<div class="card">
+<div class="step"><span class="no">1</span><div><b>질문문 복사</b> — 아래 버튼을 눌러 복사한 뒤, 쓰시는 AI(네이버 버드·메타 뮤즈·ChatGPT 등)의 새 대화창에 붙여 넣으세요.
+<div class="row"><button class="b1" id="cp">질문문 복사하기</button><span id="cpm" class="note"></span></div>
+<details><summary>질문문 내용 보기</summary><pre class="pr" id="pt"></pre></details></div></div>
+<div class="step"><span class="no">2</span><div><b>사흘 동안 먹을 때마다 사진</b> — 평일 2일 + 주말 1일이 좋아요. 음료·간식·야식도 빠짐없이. 사진이 없으면 글로 적어도 돼요.</div></div>
+<div class="step"><span class="no">3</span><div><b>"정리"라고 쓰기</b> — AI가 표 형식으로 정리해 주면 그 글을 통째로 복사해 아래에 붙여 넣으세요.</div></div>
+</div>
+
+<div class="card">
+<textarea id="tx" placeholder="[당앤장 식사 기록] 으로 시작하는 정리 글을 여기에 붙여 넣으세요"></textarea>
+<div class="row"><label>나는 <select id="who"><option value="dm">당뇨병·당뇨 전단계</option><option value="gdm">임신성 당뇨병</option></select></label></div>
+<div class="row"><button class="b1" id="go">내 패턴 보기</button><button class="b2" id="demo">예시로 보기</button></div>
+<div id="msg"></div>
+<p class="note">붙여 넣은 기록은 이 휴대폰 안에서만 계산하고 어디에도 보내지 않아요. 사진 AI의 양 추정은 오차가 있어 <b>흐름을 보는 용도</b>입니다.</p>
+</div>
+</div>
+
+<div id="rep">
+<h1 id="rt">내 식사 패턴</h1>
+<p class="lead" id="rs"></p>
+<div class="sum" id="sum"></div>
+<h2><span class="n">!</span>이것만 바꿔 보세요</h2>
+<div id="fix"></div>
+<div id="good"></div>
+<h2><span class="n">⏱</span>언제 먹었나 — 사흘 시간표</h2>
+<div class="card" style="padding:10px"><div id="tl"></div><p class="cap">● 동그라미 크기 = 탄수화물 양 · <span style="color:var(--tc)">●</span> 목표보다 많은 때 · 숫자 = 탄수화물(g)</p></div>
+<h2><span class="n">▮</span>끼니별 탄수화물 (하루 평균)</h2>
+<div class="card" style="padding:10px"><div id="bar"></div><p class="cap" id="barcap"></p></div>
+<details class="noprint" style="margin:10px 0"><summary>기록 전체 보기</summary><div id="lg" style="margin-top:8px"></div></details>
+<div class="row noprint"><button class="b1" onclick="print()">인쇄 · PDF 저장</button><button class="b2" onclick="document.getElementById('rep').style.display='none';scrollTo(0,0)">처음으로</button></div>
+<p class="note">진료 때 이 화면을 보여 주세요. 2주 뒤 다시 사흘을 기록하면 달라진 점을 함께 봅니다. · 당&amp;장내과의원 041-424-7582</p>
+</div>
+<footer class="noprint">당&amp;장내과의원 · 이 자료는 진료를 대신하지 않습니다. 약·인슐린 조절은 진료실에서 정합니다.</footer>
+</div>
+<script src="mp.js"></script>
+</body>
+</html>
