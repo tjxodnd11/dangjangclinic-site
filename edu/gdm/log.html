@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>임신성 당뇨병 혈당 기록지 · 당&amp;장내과의원</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.opt{display:grid;gap:10px}
+.opt label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px}
+.opt select,.opt input{font:inherit;font-size:17px;padding:6px 8px;border:1px solid var(--ln);border-radius:10px;background:#fff}
+#sheet{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:14px}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--nv);padding-bottom:6px;margin-bottom:8px}
+.lh b{font-size:22px;color:var(--nv)}.lh small{color:var(--mu);font-size:13px}
+.lg{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:8px;margin-bottom:8px}
+.lg div{border:1px solid var(--ln);border-radius:10px;padding:6px 10px;line-height:1.3}
+.lg span{display:block;font-size:13px;color:var(--mu)}.lg b{font-size:20px;color:var(--nv)}.lg .nt{font-size:14px;color:var(--nv);display:flex;flex-direction:column;justify-content:center}
+table.lt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+table.lt th{background:var(--nv);color:#fff;padding:5px;border:1px solid var(--nv);font-weight:700}
+table.lt td{border:1px solid #b9bdc6;height:26px;padding:0 6px}
+table.lt td.dt{font-weight:700;color:var(--nv);white-space:nowrap}table.lt td.dt small{font-weight:400;color:var(--mu)}
+table.lt tr.we td{background:#f6f3ee}table.lt tr.wk td{border-top:2.5px solid var(--nv)}
+.lf{margin-top:8px;font-size:13px;color:var(--nv);border-left:4px solid var(--tc);padding:4px 10px;background:#fbf4f1}
+@page{size:A4;margin:10mm 12mm}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}.noprint{display:none!important}
+ #sheet{border:0;padding:0;margin:0}
+ table.lt{font-size:10pt}table.lt td{height:var(--rh)}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top noprint"><a class="brand" href="./">← 임신성 당뇨병 안내로</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
+<div class="noprint">
+<h1>혈당 기록지 인쇄</h1>
+<p class="lead">병원에서 받은 기록지가 다 차면 여기서 더 뽑아 쓰세요. A4 한 장에 나옵니다.</p>
+<div class="card opt">
+<label>시작 날짜 <input type="date" id="st"></label>
+<label>기간 <select id="n"><option value="14">2주</option><option value="21">3주</option><option value="28" selected>4주</option></select></label>
+<label>식후 재는 시점 <select id="pp"><option value="1">식후 1시간 (목표 140 미만)</option><option value="2">식후 2시간 (목표 120 미만)</option></select></label>
+<label>인슐린을 맞나요 <select id="ins"><option value="">아니요</option><option value="1">예 (메모 칸에 인슐린 적기)</option></select></label>
+<a class="btn big" href="#" id="pr" style="text-align:center">인쇄하기</a>
+<p style="font-size:14px;color:var(--mu);margin:0">휴대폰이면 공유 → 인쇄, 또는 PDF로 저장해 편의점·집 프린터로 뽑으세요.</p>
+</div>
+</div>
+<div id="sheet"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),WK="일월화수목금토";
+const t=new Date();$("st").value=new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function draw(){const s=new Date($("st").value+"T00:00:00"),n=+$("n").value,pp=$("pp").value,ins=$("ins").value,T=pp==="2"?120:140,rh=Math.min(8.6,205/(n+1)).toFixed(2);
+ let r="";for(let i=0;i<n;i++){const d=new Date(s.getTime()+i*864e5),w=d.getDay();r+=`<tr class="${w===0||w===6?"we":""}${w===0&&i?" wk":""}"><td class="dt">${d.getMonth()+1}/${d.getDate()} <small>${WK[w]}</small></td><td></td><td></td><td></td><td></td><td></td></tr>`}
+ $("sheet").innerHTML=`<div class="lh"><b>임신성 당뇨병 혈당 기록지</b><small>당&amp;장내과의원 · 진료 때 꼭 가져오세요</small></div>
+ <div class="lg"><div><span>공복 (아침 먹기 전)</span><b>95 미만</b></div><div><span>식후 ${pp}시간 (아침·점심·저녁)</span><b>${T} 미만</b></div><div class="nt">목표보다 높으면 숫자에 ○<br>70 미만이면 숫자에 △</div></div>
+ <table class="lt" style="--rh:${rh}mm"><tr><th style="width:15%">날짜</th><th>공복</th><th>아침 후</th><th>점심 후</th><th>저녁 후</th><th style="width:24%">${ins?"인슐린 · 메모":"메모 (식사·운동·특이사항)"}</th></tr>${r}</table>
+ <div class="lf">혈당 70 미만이 반복되거나, 공복 혈당이 연속 120 이상이면 다음 진료를 기다리지 말고 연락 주세요 · ☎ 041-424-7582</div>`}
+["st","n","pp","ins"].forEach(i=>$(i).addEventListener("change",draw));$("pr").onclick=e=>{e.preventDefault();window.print()};draw();
+</script>
+</body>
+</html>
