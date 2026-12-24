@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 식사 점검 3분 · 당&amp;장내과의원</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.bar{height:8px;background:var(--ln);border-radius:6px;margin:4px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--tc);transition:width .25s}
+.stp{font-size:14px;color:var(--mu);display:flex;justify-content:space-between}
+.qt{font-size:25px;line-height:1.35;color:var(--nv);margin:8px 0 4px;font-weight:800}
+.qs{color:var(--mu);font-size:16px;margin:0 0 14px;min-height:1em}
+.opts{display:grid;gap:10px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opt{background:#fff;border:2.5px solid var(--ln);border-radius:16px;padding:14px 14px;font:inherit;font-size:19px;font-weight:700;color:#1d1d1d;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:62px;line-height:1.35}
+.opt img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+.opt.on{border-color:var(--tc);background:#fbeee9}
+.navb{display:flex;gap:10px;margin-top:18px}
+.navb button{font:inherit;font-size:18px;font-weight:800;border-radius:14px;padding:14px 18px;border:0;cursor:pointer}
+.navb .bk{background:#fff;border:2px solid var(--ln);color:var(--mu)}
+.navb .nx{background:var(--nv);color:#fff;flex:1}.navb .nx:disabled{opacity:.35}
+.hero{text-align:center;padding:26px 0 8px}
+.hero .go{font:inherit;font-size:21px;font-weight:800;background:var(--tc);color:#fff;border:0;border-radius:16px;padding:16px 34px;cursor:pointer;margin-top:14px}
+.hero ul{text-align:left;max-width:400px;margin:18px auto 0;font-size:16px;color:var(--mu);padding-left:20px}
+.first{border:2.5px solid var(--tc);border-radius:16px;background:#fdf6f2;padding:14px 16px;margin:0 0 16px}
+.first b.h{color:var(--tc);font-size:19px;display:block;margin-bottom:4px}
+.first ul{margin:4px 0 0;padding-left:20px;font-size:16.5px}.first li{margin:6px 0}
+.hw{background:var(--nv);color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.hw small{color:#f3c9b9;font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+.hw div{font-size:19px;line-height:1.5}.hw div b{color:#ffe2d6}
+.tag{display:inline-block;background:var(--bg);color:var(--tc);font-weight:800;font-size:13.5px;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.qc{background:#fff;border:1px solid var(--ln);border-radius:14px;margin:0 0 8px;overflow:hidden}
+.qc>summary{cursor:pointer;list-style:none;padding:13px 40px 13px 14px;font-weight:700;color:var(--nv);font-size:18px;line-height:1.4;position:relative}
+.qc>summary::-webkit-details-marker{display:none}
+.qc>summary:after{content:"+";position:absolute;right:14px;top:10px;font-size:24px;color:var(--tc);font-weight:400}
+.qc[open]>summary:after{content:"–"}
+.qc ul{margin:0;padding:0 14px 8px 34px;font-size:17px}.qc li{margin:7px 0;line-height:1.6}.qc li:first-child{font-weight:700}
+.qc li.x{list-style:none;margin-left:-20px;background:#fbeee9;border-left:3px solid var(--tc);border-radius:0 8px 8px 0;padding:7px 10px;font-size:16px;font-weight:400}.qc li.x b{color:var(--tc)}
+.vrow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px;margin:0 0 8px;text-decoration:none;color:inherit}
+.vrow img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.vrow b{color:var(--nv);font-size:17px;display:block;line-height:1.35}.vrow small{color:var(--mu);font-size:14px}
+.code{background:#fff;border:2px dashed var(--nv);border-radius:14px;padding:14px 16px;text-align:center;margin:8px 0}
+.code b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:28px;letter-spacing:3px;color:var(--nv);display:block}
+.again{background:none;border:0;font:inherit;color:var(--mu);text-decoration:underline;font-size:15px;cursor:pointer;margin-top:18px}
+@media print{.navb,.again,header.top .tel,.noprint{display:none!important}body{background:#fff}.qc>summary:after{content:""}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">당&amp;장내과의원 · 환자 교육</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
+<div id="app"></div>
+<footer>당&amp;장내과의원 · 041-424-7582 · 이 점검은 진단이나 처방이 아니며 진료를 대신하지 않습니다. 약과 인슐린은 혼자 바꾸지 마세요. 답하신 내용은 이 휴대폰 밖으로 보내지지 않습니다. <span class="noprint">· 내 식사 점검 v0.1</span></footer>
+</div>
+<script src="../meal-data.js"></script>
+<script src="../ex/data.js"></script>
+<script src="../q/data.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+<script src="c.js?v=1"></script>
+</body>
+</html>
