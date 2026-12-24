@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1분 카드 — 식사·운동·연속혈당 · 당&amp;장내과의원</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.srch{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1.5px solid var(--nv);border-radius:14px;background:#fff;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{border:1.5px solid var(--nv);background:#fff;color:var(--nv);border-radius:999px;padding:8px 13px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--nv);color:#fff}
+.me{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin:10px 0 16px;font-size:15.5px}
+.me summary{cursor:pointer;font-weight:700;color:var(--tc);list-style:none}
+.me summary::-webkit-details-marker{display:none}
+.me summary:before{content:"▸ "}.me[open] summary:before{content:"▾ "}
+.me label{display:flex;gap:10px;align-items:flex-start;margin:9px 0;line-height:1.45}
+.me input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1f3554}
+.sec{font-size:15px;font-weight:800;color:var(--tc);margin:22px 0 8px;letter-spacing:.02em}
+.qc{background:#fff;border:1px solid var(--ln);border-radius:14px;margin:0 0 8px;overflow:hidden}
+.qc>summary{cursor:pointer;list-style:none;padding:13px 40px 13px 14px;font-weight:700;color:var(--nv);font-size:18px;line-height:1.4;position:relative}
+.qc>summary::-webkit-details-marker{display:none}
+.qc>summary:after{content:"+";position:absolute;right:14px;top:10px;font-size:24px;color:var(--tc);font-weight:400}
+.qc[open]>summary:after{content:"–"}
+.qc[open]{border-color:var(--nv)}
+.qc ul{margin:0;padding:0 14px 6px 34px;font-size:17px}
+.qc li{margin:7px 0;line-height:1.6}
+.qc li:first-child{font-weight:700}
+.qc li.x{list-style:none;margin-left:-20px;background:#fbeee9;border-left:3px solid var(--tc);border-radius:0 8px 8px 0;padding:7px 10px;font-size:16px;font-weight:400}
+.qc li.x b{color:var(--tc)}
+.qc .ft{padding:2px 14px 12px;font-size:14px;color:var(--mu)}
+.mine .qc{border:2px solid var(--tc)}
+.none{color:var(--mu);padding:14px 4px}
+.cnt{font-size:14px;color:var(--mu);margin:2px 2px 0}
+@media print{.srch,.chips,.me,header.top .tel,.noprint{display:none!important}.qc{break-inside:avoid;border-color:#999}.qc>summary:after{content:""}body{background:#fff;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">당&amp;장내과의원 · 환자 교육</a><a class="tel" href="tel:0414247582">☎ 041-424-7582</a></header>
+<h1>1분 카드</h1>
+<p class="lead">궁금한 것 하나를 누르면 답이 열립니다. 한 장에 1분이면 됩니다.</p>
+
+<div id="mine"></div>
+
+<input class="srch" id="s" type="search" placeholder="찾기 — 예: 라면, 과일, 걷기, 센서" autocomplete="off">
+<div class="chips" id="chips"></div>
+<details class="me" id="me"><summary>내 상황을 고르면 나에게 필요한 주의가 함께 보여요</summary>
+<label><input type="checkbox" data-k="h"><span>인슐린 주사를 맞거나, 저혈당이 올 수 있는 약을 먹어요 <small style="color:var(--mu)">(잘 모르면 체크해 두세요)</small></span></label>
+<label><input type="checkbox" data-k="s"><span>소변으로 당을 빼는 약(SGLT2 억제제 — 포시가·자디앙 등)을 먹어요</span></label>
+<label><input type="checkbox" data-k="c"><span>콩팥 기능이 떨어졌다고 들었어요</span></label>
+<label><input type="checkbox" data-k="s0"><span>혈압·콩팥·심장 때문에 싱겁게 먹으라고 들었어요</span></label>
+<div style="font-size:13.5px;color:var(--mu)">고른 내용은 이 휴대폰에만 남고 병원으로 보내지지 않아요.</div>
+</details>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+
+<h2><span class="n">!</span>이럴 땐 카드보다 먼저</h2>
+<div class="safe"><ul style="margin:0;padding-left:20px">
+<li><b>지금 바로 119</b> — 의식이 흐림 · 저혈당인데 못 깨움 · 가슴 통증이나 조임 · 갑자기 한쪽 팔다리 힘 빠짐·말이 어눌함 · 숨이 매우 참</li>
+<li><b>오늘 병원에 연락</b> — 혈당 300 이상이 반복 · 구토·복통·숨참이 함께 · 저혈당이 자주 · 계속 토해서 못 먹음 · 발 상처가 붓고 빨개지거나 색이 변함</li>
+<li><b>진료 때 꼭 여쭤 볼 것</b> — 약을 늘리거나 줄이거나 끊는 것 · 인슐린 단위 · 검사 수치의 뜻 · 새로 생긴 증상 · 영양제·건강식품 · 단식이나 한 끼 다이어트</li>
+</ul></div>
+<p style="font-size:15px;color:var(--mu);margin-top:14px">공깃밥 한 공기(210g)에는 탄수화물이 약 70g 들어 있어요. 외식 메뉴를 ‘공깃밥 몇 공기’로 바꿔 보면 답이 보입니다. 음식별 양은 <a href="../food/">식품교환표</a>에서 찾아보세요.</p>
+<footer>당&amp;장내과의원 · 041-424-7582 · 이 자료는 진료를 대신하지 않습니다. 약과 인슐린은 혼자 바꾸지 마세요. <span class="noprint">· 1분 카드 v0.1</span></footer>
+</div>
+<script src="data.js?v=1"></script>
+<script src="q.js?v=1"></script>
+</body>
+</html>
