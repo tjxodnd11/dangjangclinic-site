@@ -26,7 +26,7 @@ var P=new URLSearchParams(location.search),MY=(P.get("c")||"").split(",").map(fu
 function mine(){
  var L=MY.map(function(id){return QCARDS.filter(function(c){return c.id===id})[0]}).filter(Boolean);
  if(!L.length){$("mine").innerHTML="";return}
- $("mine").innerHTML='<div class="mine"><div class="sec" style="margin-top:6px">'+(/[?&]t=cgm/.test(location.search)?'연속혈당측정기 쓰는 동안 볼 카드 ':'원장님과 정한 내 카드 ')+L.length+'장</div>'+L.map(function(c){return card(c,true).replace('id="c-','id="m-')}).join("")+'</div><div class="sec">다른 카드도 찾아보기</div>'}
+ $("mine").innerHTML='<div class="mine"><div class="sec" style="margin-top:6px">'+(/[?&]t=cgm/.test(location.search)?'연속혈당측정기 쓰는 동안 볼 카드 ':/[?&]t=v/.test(location.search)?'이 영상과 같이 볼 카드 ':'원장님과 정한 내 카드 ')+L.length+'장</div>'+L.map(function(c){return card(c,true).replace('id="c-','id="m-')}).join("")+'</div><div class="sec">다른 카드도 찾아보기</div>'}
 chips();mine();draw();
 if(location.hash){var t=document.getElementById("c-"+location.hash.slice(1));if(t){t.open=true;t.scrollIntoView()}}
 })();
